@@ -913,8 +913,11 @@ download_po_files() {
   subdir=$1
   domain=$2
   echo "$me: getting translations into $subdir for $domain..."
-  cmd=$(printf "$po_download_command_format" "$subdir" "$domain")
-  eval "$cmd"
+  #cmd=$(printf "$po_download_command_format" "$subdir" "$domain")
+  #eval "$cmd"
+  for i in $(curl https://translationproject.org/latest/$domain/ | grep -o '[a-z_A-Z]*.po' | uniq); do
+    wcurl https://translationproject.org/latest/$domain/$i --curl-options="--clobber" -o $subdir/$i
+  done
 }
 
 # Mirror .po files to $po_dir/.reference and copy only the new
@@ -1613,6 +1616,8 @@ if $pull && { $use_git || test -z "$SKIP_PO"; }; then
 fi
 
 if $gen; then
+  mkdir -p m4
+  wcurl 'https://gitweb.git.savannah.gnu.org/gitweb/?p=autoconf-archive.git;a=blob_plain;f=m4/ax_check_link_flag.m4' --curl-options='--clobber' -o m4/ax_check_link_flag.m4
   autogen \
       `if $copy; then echo ' --copy'; fi` \
       `if test -z "$checkout_only_file"; then echo ' --force'; fi` \
