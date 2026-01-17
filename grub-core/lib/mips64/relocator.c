@@ -43,6 +43,7 @@ grub_size_t grub_relocator_align = sizeof (grub_uint64_t);
 grub_size_t grub_relocator_forward_size;
 grub_size_t grub_relocator_backward_size;
 grub_size_t grub_relocator_jumper_size = JUMP_SIZEOF + REGW_SIZEOF;
+grub_size_t grub_relocator_preamble_size = 0;
 
 void
 grub_cpu_relocator_init (void)
@@ -166,4 +167,9 @@ grub_relocator64_boot (struct grub_relocator *rel,
 
   /* Not reached.  */
   return GRUB_ERR_NONE;
+}
+
+void
+grub_cpu_relocator_preamble (void *rels __attribute__ ((unused)))
+{
 }
